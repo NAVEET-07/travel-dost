@@ -28,10 +28,10 @@
                         <span class="badge bg-primary small" style="font-size: 0.65rem;">One-Click Fill</span>
                     </div>
                     <div class="d-flex flex-wrap gap-1">
-                        <button type="button" class="btn btn-sm btn-outline-primary rounded-pill flex-fill py-1 demo-fill-btn" data-user="user1" data-pass="pass123" style="font-size: 0.75rem;">
+                        <button type="button" class="btn btn-sm btn-outline-primary rounded-pill flex-fill py-1 demo-fill-btn" data-user="user1" data-pass="user123" style="font-size: 0.75rem;">
                             <i class="fa-solid fa-user me-1"></i> Passenger
                         </button>
-                        <button type="button" class="btn btn-sm btn-outline-warning text-dark rounded-pill flex-fill py-1 demo-fill-btn" data-user="driver1" data-pass="pass123" style="font-size: 0.75rem;">
+                        <button type="button" class="btn btn-sm btn-outline-warning text-dark rounded-pill flex-fill py-1 demo-fill-btn" data-user="driver1" data-pass="driver123" style="font-size: 0.75rem;">
                             <i class="fa-solid fa-gauge me-1"></i> Driver
                         </button>
                         <button type="button" class="btn btn-sm btn-outline-danger rounded-pill flex-fill py-1 demo-fill-btn" data-user="admin" data-pass="admin123" style="font-size: 0.75rem;">
@@ -104,7 +104,14 @@ $('#standaloneLoginForm').on('submit', function(e) {
         },
         error: function(err) {
             btn.html('<i class="fa-solid fa-right-to-bracket me-2"></i> Sign In to Portal').prop('disabled', false);
-            alert(err.responseJSON ? err.responseJSON.error : "Invalid username or password.");
+            let msg;
+            if (err.responseJSON && (err.responseJSON.error || err.responseJSON.detail)) {
+                msg = err.responseJSON.error || err.responseJSON.detail;
+            } else {
+                const detail = err.statusText ? `: ${err.statusText}` : '';
+                msg = `Login failed (HTTP ${err.status}${detail})`;
+            }
+            alert(msg);
         }
     });
 });

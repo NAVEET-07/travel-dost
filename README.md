@@ -169,7 +169,8 @@ The SQLite database (`db.sqlite3`) comes pre-seeded with test accounts:
 | Role | Username | Password | Assigned Resource / Access |
 | :--- | :--- | :--- | :--- |
 | **System Administrator** | `admin` | `admin123` | Full Admin Dashboard (`/admin/dashboard/`) & Django Admin |
-| **Bus Driver** | `driver1` | `driver123` | Driver Dashboard (`/driver/dashboard/`) assigned to **Bus 101** |
+| **Bus Driver** | `driver1` | `driver123` | Driver Dashboard (`/driver/da
+shboard/`) assigned to **Bus 101** |
 | **User / Passenger** | `passenger1` | `passenger123` | User Dashboard (`/dashboard/`) & Live Tracking (`/tracking/`) |
 | **User / Passenger** | `user1` | `user123` | Passenger search, stops, fares & tracking |
 

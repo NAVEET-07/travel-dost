@@ -128,21 +128,32 @@ else:
         },
     }
 
-try:
+SQLITE_DB_PATH = BASE_DIR / 'db.sqlite3'
+IS_VERCEL = bool(os.environ.get('VERCEL') or os.environ.get('VERCEL_ENV'))
+if IS_VERCEL and not os.environ.get('DATABASE_URL'):
+    import shutil
+    tmp_db_path = Path('/tmp/db.sqlite3')
+    if SQLITE_DB_PATH.exists() and not tmp_db_path.exists():
+        tmp_copy = Path('/tmp/db.sqlite3.tmp')
+        shutil.copyfile(SQLITE_DB_PATH, tmp_copy)
+        os.chmod(tmp_copy, 0o644)
+        os.replace(tmp_copy, tmp_db_path)
+    SQLITE_DB_PATH = tmp_db_path
+    # Keep sessions valid across Vercel serverless instances without a shared DB
+    SESSION_ENGINE = 'django.contrib.sessions.backends.signed_cookies'
+
+if os.environ.get('DATABASE_URL'):
     import dj_database_url
     DATABASES = {
         'default': dj_database_url.config(
-            default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}",
             conn_max_age=600,
         )
     }
-except ImportError:
-    if os.environ.get('DATABASE_URL'):
-        raise
+else:
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.sqlite3',
-            'NAME': BASE_DIR / 'db.sqlite3',
+            'NAME': SQLITE_DB_PATH,
         }
     }
 
